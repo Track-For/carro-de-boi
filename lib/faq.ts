@@ -8,4 +8,6 @@ export const faq = [
   ["Posso fazer festa ou confraternização no Pesque Pague Carro de Boi?", "Sim. O espaço recebe aniversários, batizados e confraternizações, e não cobra aluguel do espaço: o grupo paga só o consumo. Para reservar, chame no WhatsApp."],
   ["Posso levar bebida, comida ou caixa de som?", "Não é permitido entrar com bebidas, alimentos, caixas de som, caixas térmicas ou narguilé."],
   ["Onde fica o Pesque Pague Carro de Boi?", "Na GO-469, km 7, saída de Trindade para Goianira, em Trindade-GO."],
+  ["Quanto custa fazer uma festa no Carro de Boi?", "O espaço não é cobrado: o grupo paga só o que consumir. Mande a data e o número de pessoas pelo WhatsApp para montar o cardápio (buffet caseiro ou à la carte)."],
+  ["Posso levar um grupo em dia de semana?", "Sim. O Carro de Boi abre todos os dias, das 9h às 18h, e recebe excursões, escolas, grupos de igreja e empresas. Combine a data pelo WhatsApp."],
 ];
