@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Roda de carro de boi com dois peixes">
+  <defs>
+    <mask id="molo">
+      <rect width="120" height="120" fill="#fff"/>
+      <g id="folo" fill="#000"><ellipse cx="29" cy="55" rx="8.5" ry="15.5"/><path d="M29 67 L20.5 82 Q29 78.5 37.5 82 Z"/></g>
+      <use href="#folo" transform="rotate(180 60 60)"/>
+    </mask>
+    <clipPath id="colo"><circle cx="60" cy="60" r="49"/></clipPath>
+  </defs>
+  <g mask="url(#molo)">
+    <circle cx="60" cy="60" r="57" fill="#2a1e15"/>
+    <circle cx="60" cy="60" r="49" fill="#a3401f"/>
+    <g clip-path="url(#colo)" stroke="#2a1e15" stroke-opacity=".38" stroke-width="2.4"><line x1="45" y1="0" x2="45" y2="120"/><line x1="75" y1="0" x2="75" y2="120"/></g>
+  </g>
+  <circle cx="29.5" cy="47.5" r="1.9" fill="#a3401f"/><circle cx="90.5" cy="72.5" r="1.9" fill="#a3401f"/>
+  <circle cx="60" cy="60" r="12" fill="#2a1e15"/>
+  <rect x="55.5" y="55.5" width="9" height="9" fill="#edb443" transform="rotate(45 60 60)"/>
+</svg>

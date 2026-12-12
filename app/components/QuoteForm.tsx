@@ -4,7 +4,7 @@ import { useState } from "react";
 import { waLink } from "@/lib/site";
 import { track } from "./Tracking";
 
-const tipos = ["Aniversário", "Confraternização", "Batizado", "Almoço de família", "Outro"];
+const tipos = ["Aniversário", "Confraternização de empresa", "Batizado ou chá revelação", "Grupo de igreja ou excursão", "Almoço de família", "Outro"];
 
 export default function QuoteForm() {
   const [tipo, setTipo] = useState(tipos[0]);

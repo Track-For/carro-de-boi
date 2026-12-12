@@ -66,11 +66,11 @@ void main() {
   vec2 flow = vec2(fbm(w * 2.0 + vec2(t, -t * 0.7)), fbm(w * 2.0 + vec2(-t * 0.8, t) + 5.2));
   float n = fbm(w * vec2(1.4, 3.6) + flow * 1.5 + vec2(0.0, t * 1.6));
 
-  vec3 deep = vec3(0.031, 0.082, 0.157);
-  vec3 mid = vec3(0.071, 0.184, 0.329);
+  vec3 deep = vec3(0.039, 0.090, 0.063);
+  vec3 mid = vec3(0.106, 0.251, 0.173);
   vec3 col = mix(deep, mid, smoothstep(0.05, 1.0, vUv.y * 0.75 + n * 0.55));
 
-  vec3 gold = vec3(0.94, 0.69, 0.33);
+  vec3 gold = vec3(0.93, 0.71, 0.26);
   float caustic = pow(1.0 - abs(sin(n * 17.0)), 14.0);
   float streak = exp(-pow((q.x - 0.74 * aspect) * 2.6, 2.0)) * smoothstep(0.0, 0.95, vUv.y);
   col += gold * caustic * (0.05 + streak * 0.55);

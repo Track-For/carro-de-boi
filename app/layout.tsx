@@ -1,26 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Nunito_Sans } from "next/font/google";
+import { Fraunces, Figtree } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, GTM_ID, business } from "@/lib/site";
 import Tracking from "./components/Tracking";
 import ConsentBanner from "./components/ConsentBanner";
 import { faq } from "@/lib/faq";
 
-const display = Alfa_Slab_One({
-  weight: "400",
+const display = Fraunces({
   subsets: ["latin"],
+  axes: ["SOFT", "opsz"],
   variable: "--font-display",
   display: "swap",
 });
-const body = Nunito_Sans({
+const body = Figtree({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const title = "Pesque Pague Carro de Boi | Pesca, comida caseira e festas em Trindade-GO";
+const title = "Pesque Pague Carro de Boi | Festa sem aluguel e domingo na roça em Trindade-GO";
 const description =
-  "Pesque-pague em Trindade-GO, aberto todos os dias das 9h às 18h. Sem taxa de entrada, pesca esportiva, carne de lata, costela no fogo de chão e espaço para festas sem cobrar aluguel.";
+  "Pesque-pague em Trindade-GO, aberto todos os dias das 9h às 18h. Entrada grátis, festa sem aluguel do espaço, comida caseira no fogão a lenha, pesca esportiva e grupos em dia de semana.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

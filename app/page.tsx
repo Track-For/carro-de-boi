@@ -8,10 +8,12 @@ import ShineLink from "@/components/ui/ShineLink";
 
 const msgVisita = "Olá! Vim pelo site e queria tirar uma dúvida sobre o Carro de Boi.";
 const msgMesa = "Olá! Vim pelo site e quero ir almoçar no Carro de Boi. Vocês reservam mesa?";
+const msgFesta = "Olá! Vim pelo site e quero fazer uma festa no Carro de Boi.";
+const msgGrupo = "Olá! Vim pelo site e quero levar um grupo ao Carro de Boi em dia de semana.";
 const REVIEWS_URL = "https://www.google.com/maps?cid=10963521217559139917";
 
-const heroLines = [["Pesca,", "fogão", "a", "lenha"], ["e", "sombra", "fresca"]];
-const heroAccent = ["pertinho", "de", "Goiânia."];
+const heroLines = [["Sua", "festa", "sem", "aluguel."], ["Seu", "domingo", "sem", "entrada."]];
+const heroAccent = ["Na", "roça", "de", "Trindade."];
 
 const pratos = [
   { img: "/img/costela-quadrada.webp", w: 796, h: 1000, nome: "Costela no fogo de chão", nota: "horas no braseiro, desmanchando", n: "01" },
@@ -61,7 +63,7 @@ export default function Home() {
 
       <header className="nav" data-site-header>
         <a href="#inicio" className="brand">
-          <img src="/img/logo.webp" alt="" width={48} height={48} />
+          <img src="/img/simbolo.svg" alt="" width={44} height={44} />
           <span>
             Pesque Pague
             <strong>Carro de Boi</strong>
@@ -88,7 +90,7 @@ export default function Home() {
               <a className="rating glass" href={REVIEWS_URL} target="_blank" rel="noopener" data-track="reviews_click" data-local="hero" data-hero-meta>
                 <Stars /> <b>{business.rating.value}</b> no Google · {business.rating.count} avaliações
               </a>
-              <h1 aria-label="Pesca, fogão a lenha e sombra fresca pertinho de Goiânia.">
+              <h1 aria-label="Sua festa sem aluguel. Seu domingo sem entrada. Na roça de Trindade.">
                 {heroLines.map((line, i) => (
                   <span className="h1-line" key={i} aria-hidden="true">
                     {line.map((w) => (
@@ -103,21 +105,22 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lead" data-hero-meta>
-                Sem taxa de entrada: você paga só o que consumir. Pesque caranha e tilápia,
-                almoce carne de lata e costela no fogo de chão, e deixe o domingo passar devagar.
+                Aqui você paga só o que consumir: comida caseira no fogão a lenha, pesca no lago
+                e mesa na sombra para a família inteira. Festa de aniversário, batizado ou
+                confraternização sem pagar o salão.
               </p>
               <div className="hero-ctas" data-hero-meta>
-                <ShineLink href={waLink(msgMesa)} target="_blank" track="whatsapp_click" local="hero" label="reservar_mesa" size="lg" icon={<WhatsIcon />}>
-                  Chamar no WhatsApp
+                <ShineLink href={waLink(msgFesta)} target="_blank" track="whatsapp_click" local="hero" label="festa" size="lg" icon={<WhatsIcon />}>
+                  Quero fazer minha festa
                 </ShineLink>
-                <ShineLink href={business.mapsUrl} target="_blank" track="directions_click" local="hero" variant="glass" size="lg">
-                  Como chegar →
+                <ShineLink href={waLink(msgMesa)} target="_blank" track="whatsapp_click" local="hero" label="reservar_mesa" variant="glass" size="lg">
+                  Reservar mesa →
                 </ShineLink>
               </div>
               <ul className="hero-facts" data-hero-meta>
                 <li className="glass"><b>R$ 0</b> de entrada</li>
                 <li className="glass"><b>7 dias</b> · 9h às 18h</li>
-                <li className="glass"><b>Festa</b> sem aluguel</li>
+                <li className="glass"><b>Festa</b> sem salão</li>
               </ul>
             </div>
             <figure className="hero-photo" data-hero-photo data-tilt>
@@ -130,35 +133,36 @@ export default function Home() {
             </figure>
           </div>
           <p className="hero-hint" aria-hidden="true">toque na água ↓</p>
-          <Edge color="#fffaf1" />
+          <Edge color="#fbf5e9" />
         </section>
 
         {/* PROGRAMA */}
         <section id="programa" className="section" data-bg="bolhas">
-          <Tag n="01">O programa</Tag>
+          <Tag n="01">Para cada tipo de dia</Tag>
           <div className="section-head">
-            <h2 data-title-reveal>Um lugar, quatro jeitos de aproveitar o dia</h2>
+            <h2 data-title-reveal>O que você vem fazer aqui?</h2>
           </div>
           <div className="cards">
             <article className="card" data-rise data-stack data-tilt>
               <span className="card-n">01</span>
-              <h3>Almoço em família</h3>
-              <p>Comida caseira goiana, à la carte, com mesa na sombra e vista para o lago. Ninguém tem pressa.</p>
+              <h3>Domingo em família</h3>
+              <p>Entrada grátis para todo mundo, comida caseira à la carte e mesa na sombra com vista para o lago. A criançada solta o peixe, e ninguém tem pressa.</p>
             </article>
             <article className="card" data-rise data-stack data-tilt>
               <span className="card-n">02</span>
-              <h3>Pesca esportiva</h3>
-              <p><b>{business.prices.pescaEsportiva}.</b> Caranha e tilápia. Traga seu equipamento e use anzol sem fisga.</p>
+              <h3>Turma da pescaria</h3>
+              <p><b>{business.prices.pescaEsportiva}.</b> Caranha e tilápia, porção saindo da cozinha e cerveja gelada. Traga seu equipamento e use anzol sem fisga.</p>
             </article>
             <article className="card" data-rise data-stack data-tilt>
               <span className="card-n">03</span>
-              <h3>Pesque e leve</h3>
-              <p>Pescou, pesou, levou. <b>{business.prices.ate5kg}</b> até 5 kg e <b>{business.prices.acima5kg}</b> acima disso.</p>
+              <h3>Grupos em dia de semana</h3>
+              <p>Excursão da terceira idade, passeio de escola, grupo da igreja ou integração da empresa: de terça a sexta o lago é mais tranquilo.</p>
+              <a href="#grupos" className="card-link" data-track="menu_click" data-local="card_grupos">Levar um grupo →</a>
             </article>
             <article className="card card-accent" data-rise data-stack data-tilt>
               <span className="card-n">04</span>
               <h3>Sua festa aqui</h3>
-              <p>Aniversário, batizado, confraternização. <b>Não cobramos o espaço</b>: o grupo paga só o consumo.</p>
+              <p>Aniversário de 60 anos da mãe, batizado, chá revelação, confraternização. <b>Não cobramos o espaço</b>: o grupo paga só o consumo.</p>
               <a href="#festas" className="card-link" data-track="menu_click" data-local="card_festa">Ver como funciona →</a>
             </article>
           </div>
@@ -166,10 +170,11 @@ export default function Home() {
 
         {/* MANIFESTO */}
         <section className="manifesto-section" data-edge>
-          <Edge color="#fffaf1" flip />
+          <Edge color="#fbf5e9" flip />
           <p className="manifesto" data-manifesto>
-            Aqui o domingo tem cheiro de lenha, barulho de água e gente que chama você pelo nome.
-            Sem taxa na porteira, sem pressa na mesa.
+            Em Trindade, o carro de boi sempre levou a família inteira junto.
+            Aqui é igual: cheiro de lenha, barulho de água, ninguém paga na porteira
+            e todo mundo cabe na mesa.
           </p>
         </section>
 
@@ -206,7 +211,7 @@ export default function Home() {
 
         {/* PROVA SOCIAL */}
         <section id="avaliacoes" className="section" data-edge>
-          <Edge color="#0d2343" flip />
+          <Edge color="#16301f" flip />
           <Tag n="03">{business.rating.count} avaliações · nota {business.rating.value}</Tag>
           <div className="section-head">
             <h2 data-title-reveal>
@@ -255,13 +260,18 @@ export default function Home() {
           <div className="split split-rev">
             <div className="split-copy">
               <p className="lead-dark" data-reveal>
-                A gente prepara as mesas, decora com flores e cuida da comida. Você só convida.
-                O espaço não é cobrado: o grupo paga o consumo.
+                Um salão ou chácara para festa na Grande Goiânia custa de <b>R$ 800 a R$ 1.500 por dia</b>.
+                Aqui o espaço é <b>R$ 0</b>: o grupo paga só o que consumir, e essa diferença fica no seu bolso.
               </p>
+              <ol className="steps" data-reveal>
+                <li><b>1.</b> Mande a data e o número de pessoas no formulário ao lado.</li>
+                <li><b>2.</b> Escolha o cardápio: buffet caseiro ou à la carte.</li>
+                <li><b>3.</b> Chegue e aproveite: as mesas já estão montadas e decoradas.</li>
+              </ol>
               <ul className="checks">
-                <li data-reveal>Aniversários, batizados, Dia das Mães e confraternização de empresa</li>
+                <li data-reveal>Aniversários, bodas, batizados, chá revelação, grupos de igreja e confraternização de empresa</li>
                 <li data-reveal>Buffet caseiro ou à la carte, você escolhe</li>
-                <li data-reveal>Mesas montadas e decoradas para o seu grupo</li>
+                <li data-reveal>Mesas montadas e decoradas para 20 a 100 pessoas (confirme a capacidade para a sua data)</li>
                 <li data-reveal>Área verde e lago para quem gosta de pescar enquanto a festa acontece</li>
               </ul>
               <div className="festa-photos">
@@ -275,10 +285,38 @@ export default function Home() {
           </div>
         </section>
 
+        {/* GRUPOS EM DIA DE SEMANA */}
+        <section id="grupos" className="section" data-bg="bolhas" data-edge>
+          <Edge color="#0f1f15" flip />
+          <Tag n="05">Grupos de terça a sexta</Tag>
+          <div className="section-head">
+            <h2 data-title-reveal>Leve o seu grupo num dia tranquilo</h2>
+            <p data-reveal>O Carro de Boi abre todos os dias. Em dia de semana, o lago e a sombra são quase só do seu grupo.</p>
+          </div>
+          <div className="cards cards-3">
+            <article className="card" data-rise data-tilt>
+              <h3>Terceira idade e excursões</h3>
+              <p>Almoço caseiro, mesa na sombra e pesca tranquila para quem quer um dia sem correria.</p>
+            </article>
+            <article className="card" data-rise data-tilt>
+              <h3>Escolas e grupos de igreja</h3>
+              <p>Um dia ao ar livre, com lago, natureza e comida de verdade para a turma toda.</p>
+            </article>
+            <article className="card" data-rise data-tilt>
+              <h3>Empresas</h3>
+              <p>Integração da equipe ou confraternização fora do escritório, sem pagar aluguel de espaço.</p>
+            </article>
+          </div>
+          <div className="center-cta" data-reveal>
+            <ShineLink href={waLink(msgGrupo)} target="_blank" track="whatsapp_click" local="grupos" label="grupo" icon={<WhatsIcon />}>
+              Quero levar um grupo
+            </ShineLink>
+          </div>
+        </section>
+
         {/* PREÇOS: linha de pesca que se desenha */}
-        <section id="precos" className="section prices" data-edge>
-          <Edge color="#081428" flip />
-          <Tag n="05">Sem surpresa na conta</Tag>
+        <section id="precos" className="section prices">
+          <Tag n="06">Sem surpresa na conta</Tag>
           <div className="section-head">
             <h2 data-title-reveal>Preços e regras da casa</h2>
           </div>
@@ -324,12 +362,12 @@ export default function Home() {
 
         {/* COMO CHEGAR */}
         <section id="chegar" className="section section-dark" data-bg="vagalumes" data-edge>
-          <Edge color="#f7efe1" flip />
+          <Edge color="#f5ead3" flip />
           <div className="split">
             <div className="split-copy">
-              <Tag n="06">Como chegar</Tag>
+              <Tag n="07">Como chegar</Tag>
               <h2 data-title-reveal>GO-469, km 7, na saída de Trindade para Goianira</h2>
-              <p data-reveal>{business.hours}.</p>
+              <p data-reveal>{business.hours}. Veio à missa no Santuário? O almoço caseiro fica na estrada para Goianira.</p>
               <div className="contact-list">
                 <a className="glass" href={business.mapsUrl} target="_blank" rel="noopener" data-track="directions_click" data-local="chegar" data-reveal>📍 Abrir rota no Google Maps</a>
                 {business.phones.map((p) => (
@@ -346,8 +384,8 @@ export default function Home() {
 
         {/* FAQ */}
         <section id="duvidas" className="section" data-edge>
-          <Edge color="#14325c" flip />
-          <Tag n="07">Perguntas frequentes</Tag>
+          <Edge color="#1f3d2b" flip />
+          <Tag n="08">Perguntas frequentes</Tag>
           <div className="section-head">
             <h2 data-title-reveal>Antes de pegar a estrada</h2>
           </div>
@@ -363,8 +401,8 @@ export default function Home() {
 
         {/* CTA FINAL */}
         <section id="cta" className="cta-final" data-bg="vagalumes">
-          <h2 data-title-reveal>O próximo domingo já tem programa.</h2>
-          <p data-reveal>Chame no WhatsApp, tire sua dúvida e venha passar o dia com a gente.</p>
+          <h2 data-title-reveal>O próximo feriado já tem programa.</h2>
+          <p data-reveal>Chame no WhatsApp para reservar a mesa ou marcar a data da sua festa.</p>
           <ShineLink href={waLink(msgVisita)} target="_blank" track="whatsapp_click" local="cta_final" size="lg" icon={<WhatsIcon />}>
             Falar com o Carro de Boi
           </ShineLink>
@@ -372,7 +410,7 @@ export default function Home() {
       </main>
 
       <footer className="footer">
-        <img src="/img/logo.webp" alt="Logo Pesque Pague Carro de Boi" width={72} height={72} loading="lazy" />
+        <img src="/img/simbolo-negativo.svg" alt="Símbolo do Pesque Pague Carro de Boi" width={72} height={72} loading="lazy" />
         <p><b>{business.name}</b> · {business.address} · {business.city}-{business.state} · CEP {business.postalCode}</p>
         <p>{business.hours}</p>
         <p className="credit">Site por <a href="https://trackfor.com.br" target="_blank" rel="noopener">Track For</a></p>

@@ -37,7 +37,7 @@ export default function RocaBackground() {
         return [{
           surface, canvas, ctx, theme,
           color: theme === "vagalumes" ? "255,214,140" : "20,50,92",
-          accent: theme === "vagalumes" ? "240,180,90" : "148,86,15",
+          accent: theme === "vagalumes" ? "237,180,67" : "163,64,31",
           width: 0, height: 0, visible: false,
           pointer: null as { x: number; y: number } | null,
           follower: null as { x: number; y: number } | null,
