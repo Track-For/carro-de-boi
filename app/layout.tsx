@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Figtree } from "next/font/google";
+import "@/components/xp/xp.css";
 import "./globals.css";
 import { SITE_URL, GTM_ID, business } from "@/lib/site";
 import Tracking from "./components/Tracking";

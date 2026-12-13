@@ -3,13 +3,16 @@ import { faq } from "@/lib/faq";
 import QuoteForm, { WhatsIcon } from "./components/QuoteForm";
 import MotionOrchestrator from "@/components/motion/MotionOrchestrator";
 import LakeShader from "@/components/webgl/LakeShader";
-import RocaBackground from "@/components/effects/RocaBackground";
 import ShineLink from "@/components/ui/ShineLink";
+import XpGallery from "@/components/xp/xp-gallery";
+import XpTiltCard from "@/components/xp/xp-tilt-card";
+import { XpBoot, XpPanels, XpTravelPhoto, XpFinale, type Panel, type Card } from "@/components/xp/scenes";
 
 const msgVisita = "Olá! Vim pelo site e queria tirar uma dúvida sobre o Carro de Boi.";
 const msgMesa = "Olá! Vim pelo site e quero ir almoçar no Carro de Boi. Vocês reservam mesa?";
 const msgFesta = "Olá! Vim pelo site e quero fazer uma festa no Carro de Boi.";
 const msgGrupo = "Olá! Vim pelo site e quero levar um grupo ao Carro de Boi em dia de semana.";
+const msgPesca = "Olá! Vim pelo site e quero ir pescar no Carro de Boi.";
 const REVIEWS_URL = "https://www.google.com/maps?cid=10963521217559139917";
 
 const heroLines = [["Sua", "festa", "sem", "aluguel."], ["Seu", "domingo", "sem", "entrada."]];
@@ -26,15 +29,6 @@ function Stars() {
   return <span className="stars" aria-hidden="true">★★★★★</span>;
 }
 
-function Edge({ color, flip = false }: { color: string; flip?: boolean }) {
-  // Borda ondulada entre seções (xinxa), lembra a margem do lago
-  return (
-    <svg className={`edge${flip ? " edge--flip" : ""}`} viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-      <path fill={color} d="M0 48C80 12 118 75 200 44S330 6 410 48 530 88 625 40 740 10 820 47 940 82 1035 40 1150 12 1240 48 1360 88 1440 38V100H0Z" />
-    </svg>
-  );
-}
-
 function Tag({ n, children }: { n: string; children: React.ReactNode }) {
   return (
     <p className="section-tag">
@@ -42,6 +36,38 @@ function Tag({ n, children }: { n: string; children: React.ReactNode }) {
       <span>{children}</span>
     </p>
   );
+}
+
+const programas: Panel[] = [
+  { short: "Domingo", summary: "Entrada grátis e comida caseira", category: "DOMINGO EM FAMÍLIA", title: "Domingo em família", img: "/img/costela-quadrada.webp", alt: "Costela assada no fogo de chão, servida no Carro de Boi",
+    text: "Entrada grátis para todo mundo, comida caseira à la carte e mesa na sombra com vista para o lago. A criançada solta o peixe, e ninguém tem pressa.",
+    cta: <a href={waLink(msgMesa)} target="_blank" rel="noopener" data-track="whatsapp_click" data-local="programa" data-label="reservar_mesa">Reservar mesa →</a> },
+  { short: "Pescaria", summary: business.prices.pescaEsportiva, category: "TURMA DA PESCARIA", title: "Turma da pescaria", img: "/img/mesa-beira-do-lago.webp", alt: "Mesa na beira do lago do Carro de Boi",
+    text: <><b>{business.prices.pescaEsportiva}.</b> Caranha e tilápia, porção saindo da cozinha e cerveja gelada. Traga seu equipamento e use anzol sem fisga.</>,
+    cta: <a href={waLink(msgPesca)} target="_blank" rel="noopener" data-track="whatsapp_click" data-local="programa" data-label="pescaria">Tirar dúvida da pesca →</a> },
+  { short: "Grupos", summary: "Terça a sexta, lago tranquilo", category: "GRUPOS EM DIA DE SEMANA", title: "Grupos em dia de semana", img: "/img/buffet-carne-de-lata.webp", alt: "Buffet com carne de lata no Carro de Boi",
+    text: "Excursão da terceira idade, passeio de escola, grupo da igreja ou integração da empresa: de terça a sexta o lago é mais tranquilo.",
+    cta: <a href="#grupos" data-track="menu_click" data-local="card_grupos">Levar um grupo →</a> },
+  { short: "Festa", summary: "Sem pagar o espaço", category: "SUA FESTA AQUI", title: "Sua festa aqui", img: "/img/bolo-aniversario.webp", alt: "Bolo de aniversário em festa no Carro de Boi",
+    text: <>Aniversário de 60 anos da mãe, batizado, chá revelação, confraternização. <b>Não cobramos o espaço</b>: o grupo paga só o consumo.</>,
+    cta: <a href="#festas" data-track="menu_click" data-local="card_festa">Ver como funciona →</a> },
+];
+
+const grupoCta = (local: string) => <a className="xp-card-cta" href={waLink(msgGrupo)} target="_blank" rel="noopener" data-track="whatsapp_click" data-local={local} data-label="grupo">Combinar pelo WhatsApp →</a>;
+const grupos: Card[] = [
+  { n: "01", name: "Excursões.", title: "Terceira idade e excursões", text: "Almoço caseiro, mesa na sombra e pesca tranquila para quem quer um dia sem correria.", items: ["Almoço caseiro", "Mesa na sombra", "Pesca tranquila"], code: "SEM CORRERIA", cta: grupoCta("grupos_excursao") },
+  { n: "02", name: "Turmas.", title: "Escolas e grupos de igreja", text: "Um dia ao ar livre, com lago, natureza e comida de verdade para a turma toda.", items: ["Dia ao ar livre", "Lago e natureza", "Comida de verdade"], code: "AO AR LIVRE", cta: grupoCta("grupos_turma") },
+  { n: "03", name: "Equipes.", title: "Empresas", text: "Integração da equipe ou confraternização fora do escritório, sem pagar aluguel de espaço.", items: ["Integração da equipe", "Confraternização", "Espaço sem aluguel"], code: "SEM ALUGUEL", cta: grupoCta("grupos_empresa") },
+];
+
+function PhotoTile({ src, text }: { src: string; text: string }) {
+  return <div className="xp-tile-photo"><img src={src} alt="" loading="lazy" /><span>{text}</span></div>;
+}
+function TypeTile() {
+  return <div className="xp-tile-type"><span className="xp-micro">ROÇA DE TRINDADE</span><strong>Sua festa<br />sem aluguel.<br /><em>Seu domingo sem entrada.</em></strong><span aria-hidden="true">↗</span></div>;
+}
+function BrandTile() {
+  return <div className="xp-tile-brand"><span className="xp-micro">PESQUE PAGUE</span><img src="/img/simbolo.svg" alt="" loading="lazy" /><span className="xp-micro">CARRO DE BOI</span></div>;
 }
 
 export default function Home() {
@@ -61,7 +87,7 @@ export default function Home() {
         <span className="progress__bobber" data-progress-bobber />
       </div>
 
-      <header className="nav" data-site-header>
+      <header className="nav xp-glass xp-glass-dark" data-site-header>
         <a href="#inicio" className="brand">
           <img src="/img/simbolo.svg" alt="" width={44} height={44} />
           <span>
@@ -133,53 +159,46 @@ export default function Home() {
             </figure>
           </div>
           <p className="hero-hint" aria-hidden="true">toque na água ↓</p>
-          <Edge color="#fbf5e9" />
         </section>
 
-        {/* PROGRAMA */}
-        <section id="programa" className="section" data-bg="bolhas">
-          <Tag n="01">Para cada tipo de dia</Tag>
-          <div className="section-head">
-            <h2 data-title-reveal>O que você vem fazer aqui?</h2>
+        {/* PROGRAMA: lista fixa da XP, fotos que crescem do canto */}
+        <XpPanels
+          id="programa"
+          head={<><Tag n="01">Para cada tipo de dia</Tag><h2>O que você vem fazer aqui?</h2></>}
+          panels={programas}
+        />
+
+        {/* MANIFESTO: a foto gira e pousa sob o texto (XP) */}
+        <section className="manifesto-section xp-travel">
+          <div className="manifesto-left">
+            <Tag n="—">Na roça de Trindade</Tag>
+            <p className="manifesto" data-manifesto data-xp-travel-target>
+              Em Trindade, o carro de boi sempre levou a família inteira junto.
+              Aqui é igual: cheiro de lenha, barulho de água, ninguém paga na porteira
+              e todo mundo cabe na mesa.
+            </p>
           </div>
-          <div className="cards">
-            <article className="card" data-rise data-stack data-tilt>
-              <span className="card-n">01</span>
-              <h3>Domingo em família</h3>
-              <p>Entrada grátis para todo mundo, comida caseira à la carte e mesa na sombra com vista para o lago. A criançada solta o peixe, e ninguém tem pressa.</p>
-            </article>
-            <article className="card" data-rise data-stack data-tilt>
-              <span className="card-n">02</span>
-              <h3>Turma da pescaria</h3>
-              <p><b>{business.prices.pescaEsportiva}.</b> Caranha e tilápia, porção saindo da cozinha e cerveja gelada. Traga seu equipamento e use anzol sem fisga.</p>
-            </article>
-            <article className="card" data-rise data-stack data-tilt>
-              <span className="card-n">03</span>
-              <h3>Grupos em dia de semana</h3>
-              <p>Excursão da terceira idade, passeio de escola, grupo da igreja ou integração da empresa: de terça a sexta o lago é mais tranquilo.</p>
-              <a href="#grupos" className="card-link" data-track="menu_click" data-local="card_grupos">Levar um grupo →</a>
-            </article>
-            <article className="card card-accent" data-rise data-stack data-tilt>
-              <span className="card-n">04</span>
-              <h3>Sua festa aqui</h3>
-              <p>Aniversário de 60 anos da mãe, batizado, chá revelação, confraternização. <b>Não cobramos o espaço</b>: o grupo paga só o consumo.</p>
-              <a href="#festas" className="card-link" data-track="menu_click" data-local="card_festa">Ver como funciona →</a>
-            </article>
+          <div className="manifesto-right">
+            <XpTravelPhoto src="/img/espaco-festa.webp" alt="Mesas montadas e decoradas no Carro de Boi" />
+            <h3>Ninguém paga<br /><em>na porteira.</em></h3>
+            <p>Entrada grátis. {business.hours}. Você paga só o que consumir.</p>
+            <a className="manifesto-link" href="#precos" data-track="menu_click" data-local="manifesto">Ver preços e regras da casa ↓</a>
           </div>
         </section>
 
-        {/* MANIFESTO */}
-        <section className="manifesto-section" data-edge>
-          <Edge color="#fbf5e9" flip />
-          <p className="manifesto" data-manifesto>
-            Em Trindade, o carro de boi sempre levou a família inteira junto.
-            Aqui é igual: cheiro de lenha, barulho de água, ninguém paga na porteira
-            e todo mundo cabe na mesa.
-          </p>
-        </section>
+        {/* GALERIA DA XP: cresce até a tela cheia */}
+        <XpGallery
+          label="Um dia no Carro de Boi"
+          columns={[
+            [<PhotoTile key="a" src="/img/costela-fogo-de-chao.webp" text="Costela no fogo de chão." />, <TypeTile key="b" />, <PhotoTile key="c" src="/img/mesas-festa.webp" text="Mesa montada para a festa." />],
+            [<PhotoTile key="a" src="/img/mesa-beira-do-lago.webp" text="Tarde sem relógio na beira do lago." />, <BrandTile key="b" />, <PhotoTile key="c" src="/img/bolo-aniversario.webp" text="Aniversário sem pagar o salão." />],
+            [<PhotoTile key="a" src="/img/costela-quadrada.webp" text="Horas no braseiro." />, <PhotoTile key="b" src="/img/espaco-festa.webp" text="Espaço para 20 a 100 pessoas." />, <TypeTile key="c" />],
+          ]}
+          caption={<h2>Um dia inteiro<br /><em>na roça.</em></h2>}
+        />
 
         {/* COZINHA: reel horizontal no desktop */}
-        <section id="cozinha" className="reel" data-reel data-bg="vagalumes">
+        <section id="cozinha" className="reel" data-reel>
           <div className="reel-head">
             <Tag n="02">Da cozinha da roça</Tag>
             <h2 data-title-reveal>Quem vem pela pesca volta pela comida</h2>
@@ -210,8 +229,7 @@ export default function Home() {
         </section>
 
         {/* PROVA SOCIAL */}
-        <section id="avaliacoes" className="section" data-edge>
-          <Edge color="#16301f" flip />
+        <section id="avaliacoes" className="section">
           <Tag n="03">{business.rating.count} avaliações · nota {business.rating.value}</Tag>
           <div className="section-head">
             <h2 data-title-reveal>
@@ -256,7 +274,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="festa-form" data-bg="vagalumes">
+        <section className="festa-form">
           <div className="split split-rev">
             <div className="split-copy">
               <p className="lead-dark" data-reveal>
@@ -285,34 +303,19 @@ export default function Home() {
           </div>
         </section>
 
-        {/* GRUPOS EM DIA DE SEMANA */}
-        <section id="grupos" className="section" data-bg="bolhas" data-edge>
-          <Edge color="#0f1f15" flip />
-          <Tag n="05">Grupos de terça a sexta</Tag>
-          <div className="section-head">
-            <h2 data-title-reveal>Leve o seu grupo num dia tranquilo</h2>
-            <p data-reveal>O Carro de Boi abre todos os dias. Em dia de semana, o lago e a sombra são quase só do seu grupo.</p>
-          </div>
-          <div className="cards cards-3">
-            <article className="card" data-rise data-tilt>
-              <h3>Terceira idade e excursões</h3>
-              <p>Almoço caseiro, mesa na sombra e pesca tranquila para quem quer um dia sem correria.</p>
-            </article>
-            <article className="card" data-rise data-tilt>
-              <h3>Escolas e grupos de igreja</h3>
-              <p>Um dia ao ar livre, com lago, natureza e comida de verdade para a turma toda.</p>
-            </article>
-            <article className="card" data-rise data-tilt>
-              <h3>Empresas</h3>
-              <p>Integração da equipe ou confraternização fora do escritório, sem pagar aluguel de espaço.</p>
-            </article>
-          </div>
-          <div className="center-cta" data-reveal>
-            <ShineLink href={waLink(msgGrupo)} target="_blank" track="whatsapp_click" local="grupos" label="grupo" icon={<WhatsIcon />}>
-              Quero levar um grupo
-            </ShineLink>
-          </div>
-        </section>
+        {/* GRUPOS EM DIA DE SEMANA: final da XP com cartões em 3D */}
+        <XpFinale
+          id="grupos"
+          label="Grupos de terça a sexta"
+          ticket="CARRO DE BOI · TERÇA A SEXTA"
+          statement={<><Tag n="05">Grupos de terça a sexta</Tag><h2>Leve o seu grupo<br />num <mark><em>dia tranquilo.</em></mark></h2><p>O Carro de Boi abre todos os dias. Em dia de semana, o lago e a sombra são quase só do seu grupo.</p></>}
+          cards={grupos}
+        />
+        <div className="center-cta grupos-cta">
+          <ShineLink href={waLink(msgGrupo)} target="_blank" track="whatsapp_click" local="grupos" label="grupo" icon={<WhatsIcon />}>
+            Quero levar um grupo
+          </ShineLink>
+        </div>
 
         {/* PREÇOS: linha de pesca que se desenha */}
         <section id="precos" className="section prices">
@@ -361,8 +364,7 @@ export default function Home() {
         </section>
 
         {/* COMO CHEGAR */}
-        <section id="chegar" className="section section-dark" data-bg="vagalumes" data-edge>
-          <Edge color="#f5ead3" flip />
+        <section id="chegar" className="section section-dark">
           <div className="split">
             <div className="split-copy">
               <Tag n="07">Como chegar</Tag>
@@ -383,8 +385,7 @@ export default function Home() {
         </section>
 
         {/* FAQ */}
-        <section id="duvidas" className="section" data-edge>
-          <Edge color="#1f3d2b" flip />
+        <section id="duvidas" className="section">
           <Tag n="08">Perguntas frequentes</Tag>
           <div className="section-head">
             <h2 data-title-reveal>Antes de pegar a estrada</h2>
@@ -400,7 +401,8 @@ export default function Home() {
         </section>
 
         {/* CTA FINAL */}
-        <section id="cta" className="cta-final" data-bg="vagalumes">
+        <section id="cta" className="cta-final">
+          <XpTiltCard className="cta-symbol"><img src="/img/simbolo.svg" alt="" width={160} height={160} loading="lazy" /></XpTiltCard>
           <h2 data-title-reveal>O próximo feriado já tem programa.</h2>
           <p data-reveal>Chame no WhatsApp para reservar a mesa ou marcar a data da sua festa.</p>
           <ShineLink href={waLink(msgVisita)} target="_blank" track="whatsapp_click" local="cta_final" size="lg" icon={<WhatsIcon />}>
@@ -419,7 +421,7 @@ export default function Home() {
       <a className="float-whats glass" href={waLink(msgVisita)} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" data-track="whatsapp_click" data-local="flutuante">
         <WhatsIcon />
       </a>
-      <RocaBackground />
+      <XpBoot />
     </MotionOrchestrator>
   );
 }
