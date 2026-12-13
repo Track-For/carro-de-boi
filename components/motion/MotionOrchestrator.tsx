@@ -14,7 +14,8 @@ import { gsap, ScrollTrigger, SplitText, motionTokens } from "@/lib/gsap";
  *                     clip de imagem, manifesto SplitText, linha SVG, barra de progresso, cartões empilhados
  * - dany-brandao    : Lenis só no desktop, títulos com clip, zoom que cobre a tela, reel horizontal com
  *                     cortina "tecido", luz que segue o cursor, tilt 3D, botões magnéticos, âncoras via Lenis
- * - xinxa           : cartões que sobem no scrub, foto inclinada com parallax, bordas onduladas (--edge-shift)
+ * - XP (Track-For/xp): cabeçalho de vidro, lista fixa, foto que gira, galeria e cartões finais em
+ *                     components/xp (use-xp-motion), ligados pelo <XpBoot />
  */
 export default function MotionOrchestrator({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -93,11 +94,11 @@ export default function MotionOrchestrator({ children }: { children: ReactNode }
       // O resto liga quando o navegador fica livre: não pesa no carregamento (TBT) do celular
       const enhance = () => media.add("(prefers-reduced-motion: no-preference)", () => {
         const heroPhoto = scope.querySelector<HTMLElement>("[data-hero-photo]");
-        // parallax do hero ao sair (talita + xinxa: foto inclina)
+        // parallax do hero ao sair (talita)
         const hero =scope.querySelector<HTMLElement>("[data-hero]");
         if (hero) {
           gsap.to("[data-hero-copy]", { yPercent: -8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
-          if (heroPhoto) gsap.to(heroPhoto, { yPercent: 6, rotation: desktop ? 2.5 : 0, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 } });
+          if (heroPhoto) gsap.to(heroPhoto, { yPercent: 6, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.8 } });
         }
 
         // ---------- Títulos com clip (dany) ----------
@@ -131,11 +132,6 @@ export default function MotionOrchestrator({ children }: { children: ReactNode }
           const img = frame.querySelector("img");
           if (!img) return;
           gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } });
-        });
-
-        // ---------- Cartões que sobem no scrub (xinxa food-card) ----------
-        gsap.utils.toArray<HTMLElement>("[data-rise]", scope).forEach((card, i) => {
-          gsap.fromTo(card, { y: desktop ? 70 + (i % 4) * 22 : 24 }, { y: 0, ease: "none", scrollTrigger: { trigger: card, start: "top 96%", end: "top 55%", scrub: 0.6 } });
         });
 
         // ---------- Manifesto: palavras acendem no scroll (talita SplitText) ----------
@@ -213,7 +209,7 @@ export default function MotionOrchestrator({ children }: { children: ReactNode }
           return () => { delete pin.dataset.enhanced; };
         });
 
-        // ---------- Celular: cartões empilhados que encolhem (talita service panels) ----------
+        // ---------- Celular: cartões empilhados que encolhem (talita service panels), se houver ----------
         media.add("(max-width: 1023px)", () => {
           const cards = gsap.utils.toArray<HTMLElement>("[data-stack]", scope);
           cards.slice(0, -1).forEach((card, i) => {
@@ -223,12 +219,6 @@ export default function MotionOrchestrator({ children }: { children: ReactNode }
             gsap.fromTo(c, { clipPath: "inset(0% 0% 100% 0%)", y: 22 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: c, start: "top 84%", once: true } });
           });
         });
-
-        // ---------- Bordas onduladas que balançam com o scroll (xinxa --edge-shift) ----------
-        const edges = gsap.utils.toArray<HTMLElement>("[data-edge]", scope);
-        const shiftEdges = () => edges.forEach((s) => s.style.setProperty("--edge-shift", `${gsap.utils.clamp(-14, 14, s.getBoundingClientRect().top * 0.025)}px`));
-        ScrollTrigger.create({ start: 0, end: "max", onUpdate: shiftEdges });
-        shiftEdges();
 
         // ---------- Ponteiro fino: luz, tilt 3D, magnético (dany) ----------
         if (pointerFine && desktop) {
@@ -297,7 +287,8 @@ export default function MotionOrchestrator({ children }: { children: ReactNode }
 
       const idle = (cb: () => void) => ("requestIdleCallback" in window ? requestIdleCallback(cb, { timeout: 1800 }) : setTimeout(cb, 400));
       let raf = 0;
-      const boot = () => idle(() => { enhance(); raf = requestAnimationFrame(() => ScrollTrigger.refresh()); });
+      // As cenas da XP nascem antes do reel e do zoom: ordenar pela posição na página antes de medir
+      const boot = () => idle(() => { enhance(); raf = requestAnimationFrame(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); }); });
       if (document.readyState === "complete") boot();
       else addEventListener("load", boot, { once: true });
       document.fonts.ready.then(() => ScrollTrigger.refresh());
